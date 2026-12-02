@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Aspirasi</title>
+  <style>
+  :root{
+    --bg:#000;         /* hitam background utama */
+    --card:#111;       /* card lebih soft hitam */
+    --muted:#aaa;      /* abu untuk teks sekunder */
+    --text:#fff;       /* teks utama putih */
+    --accent:#dc7dac;  /* ungu-pink */
+    --accent-2:#077840;/* hijau tua */
+    --danger:#ef4444;  /* merah untuk tombol hapus */
+    --ok:#10b981;      /* hijau success */
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; 
+    font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial; 
+    background: var(--bg);
+    color:var(--text);
+    min-height:100dvh;
+  }
+
+  .container{max-width:980px; margin-inline:auto; padding:24px;}
+  .title{font-size:clamp(24px,3.2vw,40px); font-weight:800; letter-spacing:.2px; margin:8px 0 2px; color:var(--accent);}
+  .subtitle{color:var(--muted); margin:0 0 24px; font-size:clamp(14px,1.6vw,16px)}
+
+  .grid{display:grid; gap:16px; grid-template-columns: 1fr;}
+  @media (min-width:900px){ .grid{ grid-template-columns: 1.1fr .9fr; } }
+
+  .card{
+    background:linear-gradient(180deg, #111, #222);
+    border:1px solid #333;
+    border-radius:18px;
+    padding:18px 18px 14px;
+    box-shadow:0 10px 30px #00000055
+  }
+  label{display:block; font-weight:600; margin:8px 0 6px}
+  input, textarea, select{
+    width:100%; 
+    background:#fff; 
+    border:1px solid #ccc; 
+    color:#111; 
+    padding:12px 14px; 
+    border-radius:12px; 
+    outline:none; 
+    transition:border .2s, box-shadow .2s; 
+    font-size:15px
+  }
+  input:focus, textarea:focus{border-color:var(--accent-2); box-shadow:0 0 0 3px #07784055}
+
+  .row{display:grid; grid-template-columns: 1fr; gap:12px}
+  @media (min-width:600px){ .row{ grid-template-columns: 1fr 1fr; } }
+
+  .actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px}
+  .btn{appearance:none; border:none; cursor:pointer; padding:10px 14px; border-radius:12px; font-weight:700; letter-spacing:.2px; transition:0.2s}
+  .btn.primary{background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:#fff}
+  .btn.primary:hover{opacity:.9}
+  .btn.secondary{background:#222; color:var(--text); border:1px solid #444}
+  .btn.danger{background:#220b0b; color:#fecaca; border:1px solid #7f1d1d}
+  
+  .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; background:#222; border:1px solid #333; border-radius:999px; font-size:12px; color:#ddd}
+
+  .list{display:grid; gap:12px; margin-top:6px}
+  .item{background:#1a1a1a; border:1px solid #333; border-radius:14px; padding:12px}
+  .item .meta{display:flex; gap:8px; flex-wrap:wrap; align-items:center; color:#aaa; font-size:12px}
+  .item .name{font-weight:800; color:var(--accent)}
+  .item .time{opacity:.8}
+  .item .msg{margin-top:6px; white-space:pre-wrap; color:#fff}
+
+  .topbar{display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:0 0 12px}
+  .search{flex:1}
+  .empty{opacity:.7; font-style:italic; border:1px dashed #444; padding:18px; border-radius:14px}
+  .counter{color:#ccc; font-size:12px; margin-left:auto}
+  .error{color:#fecaca; background:#450a0a; border:1px solid #7f1d1d; padding:8px 10px; border-radius:10px; font-size:13px; margin-top:6px}
+  .success{color:#d1fae5; background:#052e1a; border:1px solid #064e3b; padding:8px 10px; border-radius:10px; font-size:13px; margin-top:6px}
+  .small{font-size:12px; color:#9ca3af}
+  .footer{opacity:.7; text-align:center; font-size:12px; margin-top:20px; color:#ccc}
+</style>
+
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">💬 Kotak Aspirasi Rakyat</h1>
+    <p class="subtitle"></p>
+
+    <div class="grid">
+      <!-- Form -->
+      <section class="card" style="background: #dc7dac;">
+        <form id="aspirasiForm" autocomplete="on" novalidate>
+          <div class="row">
+            <div>
+              <label for="nama">Nama <span class="small">(wajib)</span></label>
+              <input id="nama" name="nama" type="text" placeholder="cth. Siti/Andi" maxlength="60" required />
+            </div>
+            <div>
+              <label for="Instagram">Instagram <span class="small">(opsional)</span></label>
+              <input id="Instagram" name="Instagram" type="text" placeholder="Instagram (opsional)" maxlength="80" />
+            </div>
+          </div>
+
+          <label for="kategori">Di tujukan kepada :</label>
+          <select id="kategori" name="kategori">
+            <option value="Presiden">Presiden</option>
+            <option value="Wakil Presiden">Wakil Presiden</option>
+            <option value="DPR">DPR</option>
+            <option value="Partai Politik">Partai Politik</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+
+          <label for="pesan">Aspirasi <span class="small">(wajib)</span></label>
+          <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis saran/masukan kamu..." maxlength="500" required></textarea>
+          <div class="actions">
+            <span id="charCounter" class="pill" aria-live="polite">0/500</span>
+            <button class="btn primary" type="submit">Kirim</button>
+            <button class="btn secondary" type="button" id="btnSample">Isi Contoh</button>
+            <button class="btn danger" type="button" id="btnClearAll" title="Hapus semua data">Hapus Semua</button>
+          </div>
+          <div id="alert" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Daftar & Filter -->
+      <section class="card" style="background: #dc7dac;">
+        <div class="topbar">
+          <div class="pill">Total Aspirasi: <b id="totalCount">0</b></div>
+          <div class="pill">Pengirim Unik: <b id="uniqueCount">0</b></div>
+        </div>
+        <div class="topbar">
+          <input class="search" id="search" type="search" placeholder="Cari nama atau isi aspirasi..." />
+          <select id="sort">
+            <option value="newest">Terbaru</option>
+            <option value="oldest">Terlama</option>
+            <option value="name">Nama (A→Z)</option>
+            <option value="kategori">Kategori</option>
+          </select>
+        </div>
+        <div id="list" class="list" aria-live="polite"></div>
+        <p id="emptyState" class="empty" hidden>Belum ada data. Jadilah yang pertama mengirim aspirasi! 🎉</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'aspirasiData.v1';
+
+    /** Util */
+    const $ = (sel)=>document.querySelector(sel);
+    const escapeText = (s) => (s ?? '').toString(); // We will set via textContent to avoid XSS
+    const nowISO = () => new Date().toISOString();
+
+    /** State */
+    let data = load();
+
+    /** Elements */
+    const form = $('#aspirasiForm');
+    const listEl = $('#list');
+    const emptyEl = $('#emptyState');
+    const totalCountEl = $('#totalCount');
+    const uniqueCountEl = $('#uniqueCount');
+    const searchEl = $('#search');
+    const sortEl = $('#sort');
+    const alertEl = $('#alert');
+    const pesanEl = $('#pesan');
+    const charCounter = $('#charCounter');
+
+    // init
+    render();
+
+    // live character counter
+    pesanEl.addEventListener('input',()=>{
+      charCounter.textContent = `${pesanEl.value.length}/500`;
+    });
+
+    // sample filler
+    $('#btnSample').addEventListener('click', ()=>{
+      $('#nama').value = 'Budi';
+      $('#kontak').value = 'budi@example.com';
+      $('#kategori').value = 'Fasilitas';
+      $('#pesan').value = 'Mohon disediakan tempat sampah tambahan di koridor lantai 2. Terima kasih!';
+      charCounter.textContent = `${$('#pesan').value.length}/500`;
+      $('#nama').focus();
+    });
+
+    // clear all
+    $('#btnClearAll').addEventListener('click', ()=>{
+      if(confirm('Hapus semua data aspirasi di perangkat ini?')){
+        data = [];
+        save();
+        render();
+        showMsg('Semua data berhasil dihapus.', 'success');
+      }
+    });
+
+    // search and sort
+    searchEl.addEventListener('input', render);
+    sortEl.addEventListener('change', render);
+
+    // submit
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const formData = new FormData(form);
+      const nama = (formData.get('nama')||'').toString().trim();
+      const kontak = (formData.get('kontak')||'').toString().trim();
+      const kategori = (formData.get('kategori')||'Umum').toString();
+      const pesan = (formData.get('pesan')||'').toString().trim();
+
+      // basic validation
+      const errors = [];
+      if(!nama) errors.push('Nama wajib diisi.');
+      if(!pesan) errors.push('Aspirasi wajib diisi.');
+      if(pesan.length>500) errors.push('Aspirasi maksimal 500 karakter.');
+
+      if(errors.length){
+        showMsg(errors.join(' '), 'error');
+        return;
+      }
+
+      const item = { id: crypto.randomUUID(), nama, kontak, kategori, pesan, createdAt: nowISO() };
+      data.unshift(item); // push to top (newest first)
+      save();
+      form.reset();
+      charCounter.textContent = '0/500';
+      render();
+      showMsg('Aspirasi terkirim. Terima kasih! 🙌', 'success');
+    });
+
+    function render(){
+      const q = searchEl.value?.toLowerCase().trim() || '';
+
+      let filtered = [...data].filter(it =>
+        it.nama.toLowerCase().includes(q) || it.pesan.toLowerCase().includes(q)
+      );
+
+      const sortBy = sortEl.value;
+      filtered.sort((a,b)=>{
+        if(sortBy==='oldest') return new Date(a.createdAt) - new Date(b.createdAt);
+        if(sortBy==='name') return a.nama.localeCompare(b.nama);
+        if(sortBy==='kategori') return a.kategori.localeCompare(b.kategori) || (new Date(b.createdAt)-new Date(a.createdAt));
+        return new Date(b.createdAt) - new Date(a.createdAt); // newest
+      });
+
+      listEl.innerHTML='';
+      if(filtered.length===0){
+        emptyEl.hidden = false;
+      }else{
+        emptyEl.hidden = true;
+        for(const it of filtered){
+          listEl.appendChild(renderItem(it));
+        }
+      }
+
+      totalCountEl.textContent = data.length;
+      uniqueCountEl.textContent = new Set(data.map(d=>d.nama.trim().toLowerCase())).size;
+    }
+
+    function renderItem(it){
+      const div = document.createElement('div');
+      div.className = 'item';
+
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = escapeText(it.nama);
+
+      const cat = document.createElement('span');
+      cat.className = 'pill';
+      cat.textContent = it.kategori;
+
+      const time = document.createElement('span');
+      time.className = 'time';
+      time.textContent = formatTime(it.createdAt);
+
+      meta.append(name, cat, time);
+
+      if(it.kontak){
+        const kontak = document.createElement('span');
+        kontak.className = 'pill';
+        kontak.textContent = it.kontak;
+        meta.appendChild(kontak);
+      }
+
+      const msg = document.createElement('div');
+      msg.className = 'msg';
+      msg.textContent = escapeText(it.pesan);
+
+      const tools = document.createElement('div');
+      tools.className = 'actions';
+      const del = document.createElement('button');
+      del.className = 'btn danger';
+      del.type = 'button';
+      del.textContent = 'Hapus';
+      del.addEventListener('click', ()=>{
+        if(confirm('Hapus aspirasi ini?')){
+          data = data.filter(x=>x.id!==it.id);
+          save();
+          render();
+          showMsg('Aspirasi dihapus.','success');
+        }
+      });
+      const copy = document.createElement('button');
+      copy.className = 'btn secondary';
+      copy.type = 'button';
+      copy.textContent = 'Salin';
+      copy.addEventListener('click', async ()=>{
+        const text = `${it.nama} — ${it.kategori} — ${formatTime(it.createdAt)}\n${it.pesan}${it.kontak?`\nKontak: ${it.kontak}`:''}`;
+        try{ await navigator.clipboard.writeText(text); showMsg('Disalin ke clipboard.','success'); }
+        catch{ showMsg('Gagal menyalin.','error'); }
+      });
+      tools.append(copy, del);
+
+      div.append(meta, msg, tools);
+      return div;
+    }
+
+    function formatTime(iso){
+      try{
+        const d = new Date(iso);
+        const opts = { year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' };
+        return new Intl.DateTimeFormat('id-ID', opts).format(d);
+      }catch{ return iso }
+    }
+
+    function showMsg(text, type){
+      alertEl.className = type==='error' ? 'error' : 'success';
+      alertEl.textContent = text;
+      clearTimeout(showMsg._t);
+      showMsg._t = setTimeout(()=>{ alertEl.textContent=''; alertEl.className=''; }, 3500);
+    }
+
+    function load(){
+      try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch{ return []; }
+    }
+    function save(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+  </script>
+</body>
+</html>
